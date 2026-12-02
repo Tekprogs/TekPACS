@@ -15,6 +15,12 @@ Update the server and the agent together; the console offers the agent download 
 - **MPR**: axial, coronal and sagittal planes with a crosshair, slab MIP / MinIP / average, and a rotating 3D projection with a threshold. **Fuse** overlays another series in colour (PET on CT), **Highlight** colours a value range.
 - Tag inspector with filter, export of the view as PNG or JPEG, print, and download of the original DICOM file. Cine uses the frame rate stored in the file. Every toolbar button has an icon; on narrow screens the toolbar shows icons only.
 
+### Reliability
+
+- **Image codecs check**: at every start the server proves it can decode JPEG 2000, JPEG-LS, JPEG lossless, JPEG and RLE images; the result is a health line on the dashboard and a detailed list under Settings, Maintenance, with what to do when a codec fails. The setup program now installs the Microsoft Visual C++ runtime the codecs need.
+- An export whose images cannot be prepared for the built-in viewer says so in the job's error list, with the reason and the count; the viewer itself lists such series as "not shown" with the reason instead of leaving them out. A compressed image the server cannot decode shows a clear message in the browser viewer instead of a server error.
+- CSV exports (Audit Log) open correctly in Excel: names in Cyrillic and other scripts no longer come out garbled.
+
 ## TekVault PACS 1.6.4
 
 Update the server and the agent together; the console offers the agent download to every user whose agent is older. The database upgrades itself on the first start.
