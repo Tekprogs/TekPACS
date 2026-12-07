@@ -2,6 +2,14 @@
 
 Server and agent are released together; both must be updated for the agent-related features.
 
+## TekVault PACS 1.7.1
+
+Update the server and the agent together; the database is unchanged.
+
+### Fixed
+
+- Compressed images (JPEG 2000, JPEG-LS, JPEG lossless, JPEG) could not be decoded by the server, so the browser viewer and the disc viewer showed nothing for a CT or MR that arrived compressed while uncompressed X-rays worked. The cause was a platform-detection fault in the codec library used since 1.6.x (every codec failed with "Unsupported OS Platform"); the library is updated and the server also corrects the detection itself. The **Image codecs** line on the dashboard confirms it: all five codecs OK.
+
 ## TekVault PACS 1.7.0
 
 Update the server and the agent together; the console offers the agent download to every user whose agent is older. The database is unchanged from 1.6.4.
