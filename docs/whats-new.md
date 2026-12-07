@@ -8,7 +8,7 @@ Update the server and the agent together; the database is unchanged.
 
 ### Fixed
 
-- The setup now bundles the Microsoft Visual C++ runtime that the image codecs need and installs it on every install path (wizard or silent update) when it is missing or older than 14.16; the build refuses to produce an installer without it. When the codec library still cannot load, the Image codecs line under Maintenance names the missing file (Dicom.Native.dll, vcruntime140.dll, msvcp140.dll).
+- Compressed images (JPEG 2000, JPEG-LS, JPEG) still failed in 1.7.1 with "Unable to load DLL 'Dicom.Native.dll'": the codec library's Windows DLL is a mixed-mode file that the single-file packaging of the service put inside the bundle instead of on disk, so the loader never found it. It is now installed next to the service executable. The setup also bundles the Microsoft Visual C++ runtime the codecs need and installs it on every install path when it is missing or older than 14.16, and the Image codecs line under Maintenance names the missing file when the library cannot load.
 
 ## TekVault PACS 1.7.1
 
