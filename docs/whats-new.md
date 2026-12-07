@@ -2,6 +2,14 @@
 
 Server and agent are released together; both must be updated for the agent-related features.
 
+## TekVault PACS 1.7.2
+
+Update the server and the agent together; the database is unchanged.
+
+### Fixed
+
+- The setup now bundles the Microsoft Visual C++ runtime that the image codecs need and installs it on every install path (wizard or silent update) when it is missing or older than 14.16; the build refuses to produce an installer without it. When the codec library still cannot load, the Image codecs line under Maintenance names the missing file (Dicom.Native.dll, vcruntime140.dll, msvcp140.dll).
+
 ## TekVault PACS 1.7.1
 
 Update the server and the agent together; the database is unchanged.
